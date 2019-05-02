@@ -1,3 +1,5 @@
+In the `cycle.py` module are implemented the following functions:
+
 `density()`: returns the charge density on each node of the system.
 
 `potential()`: returns the electric potential on each node of the system.
