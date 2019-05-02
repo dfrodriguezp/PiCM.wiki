@@ -15,17 +15,100 @@ In the `cycle.py` module are implemented the following functions:
 `outphase()`: performs the leapfrog scheme on the velocities.
 
 
-## Density function
+# Density function
 ```python
 def density(NGx, NGy, dx, dy, hx, hy, currentNodesX, currentNodesY, nxtX, nxtY, indexesInNode, charges):
 ```
-### Parameters:
-Parameter | Description | Type
+
+Parameter | Description | Type / Shape
 --- | --- | ---
 `NGx, NGy` | Grid size of the system | `int, int`
 `dx, dy` | Cell size | `float, float`
 `hx, hy` | Particles coordinates on each node | `float, float`
-`currentNodesX, currentNodesY` | Origin node for each cell | `numpy.ndarray (N,), numpy.ndarray (N,)`
-`nxtX, nxtY` | Neighbor nodes of each origin node | `numpy.ndarray (N,), numpy.ndarray (N,)`
-`indexesInNode` | Particles indexes for each origin node | `numpy.ndarray (NGx * NGy,)`
-`charges` | Electric charge of each particle | `numpy.ndarray (N,)`
+`currentNodesX, currentNodesY` | Origin node for each cell | `numpy.ndarray (NP, ), numpy.ndarray (NP, )`
+`nxtX, nxtY` | Neighbor nodes of each origin node | `numpy.ndarray (NP, ), numpy.ndarray (NP, )`
+`indexesInNode` | Particles indexes for each origin node | `numpy.ndarray (NGx * NGy, )`
+`charges` | Electric charge of each particle | `numpy.ndarray (NP, )`
+
+# Potential function
+```python
+def potential(NGx, NGy, dx, dy, rho):
+```
+
+Parameter | Description | Type / Shape
+--- | --- | ---
+`NGx, NGy` | Grid size of the system | `int, int`
+`dx, dy` | Cell size | `float, float`
+`rho` | Charge density on each node | `numpy.ndarray (NGx, NGy)`
+
+# Field on nodes function
+```python
+def field_n(NGx, NGy, dx, dy, phi):
+```
+
+Parameter | Description | Type / Shape
+--- | --- | ---
+`NGx, NGy` | Grid size of the system | `int, int`
+`dx, dy` | Cell size | `float, float`
+`phi` | Electric potential on each node | `numpy.ndarray (NGx, NGy)`
+
+# Field on particles function
+```python
+def field_p(NP, dx, dy, E_n, currentNodesX, currentNodesY, hx, hy, nxtX, nxtY, move_indexes):
+```
+
+Parameter | Description | Type / Shape
+--- | --- | ---
+`NP` | Number of particles | `int`
+`dx, dy` | Cell size | `float, float`
+`E_n` | Electric potential on each node | `numpy.ndarray (NGx, NGy, 3)`
+`currentNodesX, currentNodesY` | Origin node for each cell | `numpy.ndarray (NP, ), numpy.ndarray (NP, )`
+`hx, hy` | Particles coordinates on each node | `float, float`
+`nxtX, nxtY` | Neighbor nodes of each origin node | `numpy.ndarray (NP, ), numpy.ndarray (NP, )`
+`move_indexes` | Indexes of moving particles | `numpy.ndarray`
+
+# Boris function
+```python
+def boris(v1, v2, velocities, QoverM, E_p, dt, move_indexes):
+```
+
+Parameter | Description | Type / Shape
+--- | --- | ---
+`v1, v2` | Auxiliary vectors | `numpy.ndarray, numpy.ndarray`
+`velocities` | Velocities vector of each particle | `numpy.ndarray (NP, )`
+`QoverM` | q/m relation of each particle | `numpy.ndarray (NP, )`
+`E_p` | Electric field acting on each particle | `numpy.ndarray (NP, 3)`
+`dt` | Time step | `float`
+`move_indexes` | Indexes of moving particles | `numpy.ndarray`
+
+# Update function
+```python
+def update(v1, v2, positions, velocities, QoverM, E_p, dt, Lx, Ly, move_indexes):
+```
+
+Parameter | Description | Type / Shape
+--- | --- | ---
+`v1, v2` | Auxiliary vectors | `numpy.ndarray, numpy.ndarray`
+`positions` | Position vector of each particle | `numpy.ndarray (NP, )`
+`velocities` | Velocity vector of each particle | `numpy.ndarray (NP, )`
+`QoverM` | q/m relation of each particle | `numpy.ndarray (NP, )`
+`E_p` | Electric field acting on each particle | `numpy.ndarray (NP, 3)`
+`dt` | Time step | `float`
+`Lx` | Width of the system | `float`
+`Ly` | Height of the system | `float`
+`move_indexes` | Indexes of moving particles | `numpy.ndarray`
+
+# Outphase function
+```python
+def outphase(v1, v2, direction, velocities, QoverM, E_p, dt, move_indexes):
+```
+
+Parameter | Description | Type / Shape
+--- | --- | ---
+`v1, v2` | Auxiliary vectors | `numpy.ndarray, numpy.ndarray`
+`direction` | Either forward or backwards outphase | `int`
+`velocities` | Velocity vector of each particle | `numpy.ndarray (NP, )`
+`QoverM` | q/m relation of each particle | `numpy.ndarray (NP, )`
+`E_p` | Electric field acting on each particle | `numpy.ndarray (NP, 3)`
+`dt` | Time step | `float`
+`move_indexes` | Indexes of moving particles | `numpy.ndarray`
