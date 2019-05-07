@@ -58,3 +58,16 @@ A JSON file with all the necessary input parameters is needed to perform a simul
   * `"electric_potential"`: saves electric potential for all grid points.
   * `"electric_field"`: saves electric field components for all grid points.
   * `"charge_density"`: saves charge density for all grid points.
+
+## The sample file
+
+The sample file is a `.txt` or `.dat` file that contains the initial state of the system. The number of rows must be the same as the number of particles of the system. Moreover, it must contain seven columns with the following information for each particle: position (*x*, *y*), velocity (*vx*, *vy*, *vz*), charge over mass ratio, and whether it is a mobile particle or not.
+
+For the position, one should be careful that the *x* and *y* values are not larger than the length of the system (*Lx*, *Ly*), this will lead to an error. Furthermore, the charge over mass ratio should be only _**+1.0**_ or _**-1.0**_, since we are working with reduced units. Finally, the value for the last column must be _**1**_ if the particle is mobile or _**0**_ if it is not.
+
+A sample file for a single mobile particle should look like the following
+
+```
+# x y vx vy vz QoverM move
+13.932362211619225 31.23749928000475 0.0 0.0 0.0 -1.0 1
+```
