@@ -5,7 +5,16 @@ You need **Python3** with the following modules:
 * tqdm
 * click
 
-These can be installed via `pip install numpy tqdm click`.
+These can be installed via 
+```bash
+pip install numpy tqdm click
+```
+
+or
+
+```bash
+conda install numpy tqdm click
+```
 
 ## Running the program
 1. Clone or download the repository.
