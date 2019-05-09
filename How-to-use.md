@@ -1,3 +1,19 @@
+## Requirements
+
+You need **Python3** with the following modules:
+* NumPy
+* tqdm
+* click
+
+These can be installed via `pip install numpy tqdm click`.
+
+## Running the program
+1. Clone or download the repository.
+2. Open a terminal and simply type `python3 main.py path/to/jsonfile.json`.
+
+Of course, you must know how to build said JSON file and what it contains. This will be explained below.
+
+
 ## The JSON file
 
 A JSON file with all the necessary input parameters is needed to perform a simulation. Here, each of these parameters is explained.
