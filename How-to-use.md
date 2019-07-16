@@ -100,3 +100,8 @@ A sample file for a single mobile particle should look like the following
 # x y vx vy vz QoverM move
 13.932362211619225 31.23749928000475 0.0 0.0 0.0 -1.0 1
 ```
+## Create your own initial state
+
+In this repository, we provide two scripts to create the files needed for a simulation for two different phenomena. The script `random_sample.py` creates a system of particles with initial random positions and velocities; and the script `build_two_stream.py` creates a system of two counter-streaming groups of electrons with a fixed background of ions. Both scripts create a sample file with a `.dat` extension and a JSON file, according with the specifications provided in this wiki for both files.
+
+If you want to simulate a different type of phenomenon, we encourage you to follow a similar approach, i.e. create a script (in the programming language you feel most comfortable), where you define the initial state of the particles (positions and velocities) as you need. Then, write that initial state to a `.dat` file, and the simulation parameters to a JSON file. Again, following the format described for these files above.
