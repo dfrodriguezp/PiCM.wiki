@@ -28,6 +28,4 @@ python3 plotters/plot_energy.py electrostatic/sim_two_stream.json
 python3 plotters/plot_phase_space.py electrostatic/sim_two_stream.json 200
 ```
 
-![Phase_space](example_imgs/step_200_x_.png)
-
-### More documentation will be added eventually
+![Phase_space](https://github.com/dfrodriguezp/PiCM/blob/master/example_imgs/step_200_x_.png)
