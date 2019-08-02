@@ -4,16 +4,17 @@ You need **Python3** with the following modules:
 * NumPy
 * tqdm
 * click
+* Matplotlib
 
 These can be installed via 
 ```bash
-pip install numpy tqdm click
+pip install numpy tqdm click matplotlib
 ```
 
 or
 
 ```bash
-conda install numpy tqdm click
+conda install numpy tqdm click matplotlib
 ```
 
 ## Running the program
