@@ -8,20 +8,20 @@ You need **Python3** with the following modules:
 
 These can be installed via 
 ```bash
-pip install numpy tqdm click matplotlib
+$ pip install numpy tqdm click matplotlib
 ```
 
 or
 
 ```bash
-conda install numpy tqdm click matplotlib
+$ conda install numpy tqdm click matplotlib
 ```
 
 ## Running the program
 1. Clone or download the repository.
 2. Open a terminal and simply type 
 ```bash
-python3 main.py path/to/jsonfile.json
+$ python3 main.py path/to/jsonfile.json
 ```
 
 Of course, you must know how to build said JSON file and what it contains. This will be explained below.
