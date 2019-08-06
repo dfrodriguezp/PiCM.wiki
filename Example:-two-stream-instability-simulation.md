@@ -25,7 +25,7 @@ python3 plotters/plot_energy.py electrostatic/sim_two_stream.json
 5. Plot the phase space in the step 200
 
 ```bash
-python3 plotters/plot_phase_space.py electrostatic/sim_two_stream.json 200
+python3 plotters/plot_phase_space.py electrostatic/sim_two_stream.json 150
 ```
 
-![Phase_space](https://github.com/dfrodriguezp/PiCM/blob/master/example_imgs/step_200_x_.png)
+![Phase_space](https://github.com/dfrodriguezp/PiCM/blob/master/example_imgs/step_150_x_.png)
